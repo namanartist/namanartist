@@ -63,7 +63,7 @@
 | Project | What it does | Links |
 | :-- | :-- | :-- |
 | 🎟️ **Clix Hub** | Club lifecycle SaaS ERP: events, member sign-in, automated ticketing, digital governance | [Live](https://clixhub.vercel.app) · [Code](https://github.com/namanartist/clixhub-erp) |
-| 🎵 **Namsify** | Music streaming with smooth playback and personalized curation | [Live](https://namanartist.github.io/namsify) · [Code](https://github.com/namanartist/namsify-streaming) |
+| 🎵 **Namsify** | Music streaming with smooth playback and personalized curation | [Live](https://namsify.vercel.app) · [Code](https://github.com/namanartist/namsify-streaming) |
 | ♻️ **CleanUp** | AI waste monitoring and civic engagement | [Live](https://cleanup-ai.vercel.app) · [Code](https://github.com/namanartist/cleanup-ai) |
 | 🤝 **Hopebridge** | Donation and volunteer portal for InAmigos Foundation | [Live](https://hopebridgefoundationin.netlify.app/) · [Code](https://github.com/namanartist/hopebridge-foundation) |
 | 📐 **Tank Optimization** | Minimum material for a fixed-volume cylinder: `r* = ∛(V / 2π)`, `h* = 2r*` | [Code](https://github.com/namanartist/tank-optimization) |
