@@ -1,0 +1,4 @@
+<svg width="960" height="650" viewBox="0 0 960 650" xmlns="http://www.w3.org/2000/svg">
+<filter id="m" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".004 .011" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 .66  0 0 0 0 .85  0 0 0 0 1  1.6 0 0 0 -.62"/><feGaussianBlur stdDeviation="3"/></filter>
+<path filter="url(#m)" d="M0 0H960V650H0Z"/>
+</svg>
