@@ -1,13 +1,13 @@
 const $=id=>document.getElementById(id);
-const N=locations.length, M=designs.length;
+const N=locations.length;
 const two=i=>String(i).padStart(2,'0');
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(r));
 const icons='<svg aria-hidden="true"><use href="#check"/></svg>';
-let k=0,d=0,version=0,thumbVersion=0,tour,notice,dragging,activeTab=0;
+let k=0,version=0,thumbVersion=0,tour,notice,dragging;
 const isOwn=()=>k===N;
 const getLocation=()=>isOwn()?'Your photo':locations[k][1];
-const token=()=>[locations[k]?.[0]||'main',designs[d][0]].join('/');
-const filename=()=> 'MITS-70-'+designs[d][0]+'-'+(locations[k]?.[0]||'personal');
+const token=()=>[locations[k]?.[0]||'main',design[0]].join('/');
+const filename=()=> 'MITS-70-'+design[0]+'-'+(locations[k]?.[0]||'personal');
 function note(str){
   clearTimeout(notice);$('note').textContent=str;$('note').hidden=false;
   notice=setTimeout(()=>$('note').hidden=true,3600);
@@ -16,37 +16,29 @@ function paint(target,c) {
  const g=target.getContext('2d');
  g.drawImage(c,0,0,target.width,target.height);
 }
-function selectTab(m) {
- activeTab=m;
- $('sites').setAttribute('aria-pressed',!m);$('marks').setAttribute('aria-pressed',!!m);
- $('siteList').hidden=!!m;$('markList').hidden=!m;
- $('list').scrollTop=0;reveal();
-}
 function reveal(){
- const child=(activeTab?$('markList'):$('siteList')).children[activeTab?d:k];
+ const child=$('siteList').children[k];
  if(!child)return;
  const list=$('list'), rect=list.getBoundingClientRect(), selected=child.getBoundingClientRect();
  if(selected.top<rect.top+3)list.scrollTop+=selected.top-rect.top-6;
  else if(selected.bottom>rect.bottom-4)list.scrollTop+=selected.bottom-rect.bottom+6;
 }
-function makeChoice(m,index){
+locations.forEach(([key,title],index)=>{
  const b=document.createElement('button');
- const art=document.createElement(m?'img':'canvas');
- if(m){art.alt='';art.src=artPath(index);art.loading='lazy'}
- else {art.width=360;art.height=240;art.setAttribute('aria-hidden','true')}
+ const art=document.createElement('canvas');
+ art.width=360;art.height=240;art.setAttribute('aria-hidden','true');
  b.append(art);b.insertAdjacentHTML('beforeend',icons);
- b.append(document.createTextNode((m?designs:locations)[index][1]));
- b.onclick=()=>{stop();draw(m?k:index,m?index:d)};
- $(m?'markList':'siteList').append(b);
-}
-locations.forEach((_,i)=>makeChoice(0,i));designs.forEach((_,i)=>makeChoice(1,i));
-async function thumbs(d0){
+ b.append(document.createTextNode(title));
+ b.onclick=()=>{stop();draw(index)};
+ $('siteList').append(b);
+});
+async function thumbs(){
  const run=++thumbVersion,originIndex=isOwn()?0:k;
  for(let a=0;a<N;a++){
   if(run!==thumbVersion)return;
   const i=(a+originIndex)%N;
   try{
-   const c=await renderScene(i,d0,360);
+   const c=await renderScene(i,360);
    if(run!==thumbVersion)return;
    paint($('siteList').children[i].firstElementChild,c);
    if(a%2)await nextFrame();
@@ -58,51 +50,47 @@ function stop() {
  $('playTour').innerHTML='<svg><use href="#play"/></svg><span>Slideshow</span>';
  $('playTour').setAttribute('aria-label','Play campus slideshow');
 }
-function step(by){draw(((isOwn()?by<0?0:-1:k)+by+N)%N,d)}
+function step(by){draw(((isOwn()?by<0?0:-1:k)+by+N)%N)}
 function header(){
  $('place').textContent=getLocation();
- $('sceneTitle').textContent=getLocation()+'  ·  '+designs[d][1];
+ $('sceneTitle').textContent=getLocation()+'  ·  '+design[1];
  $('counter').textContent=isOwn()?'':two(k+1)+' / '+N;
- $('name').textContent=designs[d][1];$('chosen').src=artPath(d);
- $('tag').textContent=d?'Design '+two(d+1)+' of '+M:'Featured design';
- $('hero').setAttribute('aria-label',designs[d][1]+' logo at '+getLocation());
+ $('hero').setAttribute('aria-label',design[1]+' logo at '+getLocation());
  $('hero').classList.toggle('local',isOwn());
  $('position').hidden=!isOwn();$('copy').hidden=isOwn();
  $('playTour').hidden=isOwn();
- [$('siteList'),$('markList')].forEach((l,m)=>[...l.children].forEach((c,i)=>c.setAttribute('aria-pressed',i===(m?d:k))));
+ Array.from($('siteList').children).forEach((c,i)=>c.setAttribute('aria-pressed',i===k));
  if(!isOwn()&&location.hash.slice(1)!==token()) history.replaceState(null,'','#'+token());
  if(isOwn())history.replaceState(null,'',location.pathname);
  reveal();
 }
-async function draw(site,design,first=false,move=false){
- const changed=first||design!==d;
+async function draw(site,move=false){
+
  const id=++version;
- k=site;d=design;
+ k=site;
  if(!move)header();
  $('save').disabled=$('save2').disabled=$('expand').disabled=true;
  const slow=setTimeout(()=>{if(version===id){$('load').textContent='Loading preview…';$('load').hidden=false}},375);
  try{
-  const c=await renderScene(site,design);
+  const c=await renderScene(site);
   if(version!==id)return;
   paint($('hero'),c);
   if($('wide').open)paint($('zoom'),c);
   $('load').hidden=true;$('save').disabled=$('save2').disabled=$('expand').disabled=false;
-  if(changed||!thumbVersion||lastThumb!==design) {lastThumb=design;thumbs(design)}
+  if(!thumbVersion)thumbs();
  }catch(err){
   if(version===id){stop();$('load').hidden=false;$('load').textContent='Preview unavailable. Try again.'}
   console.error(err);
  }finally{clearTimeout(slow)}
 }
-let lastThumb=-1;
+
 function readHash(){
- const [s,m]=location.hash.slice(1).split('/');
- stop();draw(Math.max(0,locations.findIndex(x=>x[0]===s)),Math.max(0,designs.findIndex(x=>x[0]===m)),true);
- if(s==="logo")showMark(0);
+ const [s]=location.hash.slice(1).split('/');
+ stop();draw(Math.max(0,locations.findIndex(x=>x[0]===s)));
+ if(s==="logo")showMark();
 }
 $('prev').onclick=$('back2').onclick=()=>{stop();step(-1)};
 $('nextPlace').onclick=$('forward2').onclick=()=>{stop();step(1)};
-$('sites').onclick=()=>selectTab(0);
-$('marks').onclick=$('switch').onclick=()=>selectTab(1);
 $('playTour').onclick=()=>{
  if(tour){stop();return}
  $('playTour').innerHTML='<svg><use href="#pause"/></svg><span>Pause</span>';
@@ -114,14 +102,10 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);note('Preview link copied')}
  catch{window.prompt('Copy this preview link',location.href)}
 };
-function showMark(which) {
- stop();$('largeMark').src=artPath(which);$('markTitle').textContent=designs[which][1];
- $('idea').hidden=$('vector').hidden=!!which;$('final').hidden=!which;
- $('png').href=which?artPath(which):'art/MITS-70-Gwalior.png';
- $('png').lastChild.textContent=which?'Download WebP':'Download PNG';
- if(!$('logoModal').open)$('logoModal').showModal();
+function showMark() {
+ stop();if(!$('logoModal').open)$('logoModal').showModal();
 }
-$('logo').onclick=()=>showMark(d);$('final').onclick=()=>showMark(0);
+$('logo').onclick=$('viewArt').onclick=showMark;
 $('expand').onclick=()=>{stop();paint($('zoom'),$('hero'));$('wide').showModal()};
 $('hero').onclick=()=>{if(!isOwn())$('expand').click()};
 document.querySelectorAll('dialog').forEach(x=>{
@@ -140,7 +124,7 @@ $('pick').onchange=async e=>{
  const temp=URL.createObjectURL(f);
  try{
   const img=new Image();img.src=temp;await img.decode();localImage=img;
-  placement={x:384,y:437,w:385};$('size').value=385;draw(N,d);
+  placement={x:384,y:437,w:385};$('size').value=385;draw(N);
   note('Your photo stays on this device');
  }catch{note('Could not open this photo. Try a JPEG or PNG.')}
  finally{URL.revokeObjectURL(temp)}
@@ -148,7 +132,7 @@ $('pick').onchange=async e=>{
 function moveLogo(x,y,w){
  const half=w*.5;
  placement={x:Math.max(half+4,Math.min(764-half,x)),y:Math.max(w*.72,Math.min(506-w*.155,y)),w};
- draw(N,d,false,true);
+ draw(N,true);
 }
 $('size').oninput=e=>moveLogo(placement.x,placement.y,Number(e.target.value));
 $('hero').onpointerdown=e=>{
@@ -194,15 +178,15 @@ function archive(files){
  return new Blob([...contents,...dirs,end.buffer],{type:'application/zip'});
 }
 $('all').onclick=async()=>{
- stop();const design=d,files=[],button=$('all'),label=button.querySelector('span');button.disabled=true;
+ stop();const files=[],button=$('all'),label=button.querySelector('span');button.disabled=true;
  try{
   for(let i=0;i<N;i++){
    label.textContent='Preparing '+(i+1)+' of '+N;
-   const c=await renderScene(i,design);
+   const c=await renderScene(i);
    const bytes=new Uint8Array(await (await jpg(c)).arrayBuffer());
    files.push([two(i+1)+'-'+locations[i][0]+'.jpg',bytes]);c.width=1;await nextFrame();
   }
-  download(archive(files),'MITS-70-'+designs[design][0]+'-campus.zip');note('Your 20 campus previews are ready');
+  download(archive(files),'MITS-70-'+design[0]+'-campus.zip');note('Your 20 campus previews are ready');
  }catch{note('Could not make the ZIP. Try saving a single preview.')}
  finally{label.textContent='Save all 20 locations';button.disabled=false}
 };

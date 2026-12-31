@@ -1,89 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf8f3">
-<meta name="description" content="See a student proposal for the MITS Gwalior 70th year celebration across 20 campus settings. Explore 11 designs and download the artwork.">
-<meta property="og:title" content="MITS Gwalior at 70 · Campus previews">
-<meta property="og:description" content="A student logo proposal for the 70th year celebration.">
-<meta property="og:image" content="campus/lawn.webp">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<title>MITS Gwalior at 70 · Campus previews</title>
-<link rel="icon" href="art/MITS-70.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="preload" href="campus/lawn.webp" as="image">
-<script src="render.js" defer></script><script src="gallery.js" defer></script>
-</head>
+<title>MITS Gwalior at 70 · Jubilee Ribbon</title>
+<meta name="description" content="Jubilee Ribbon, a student proposal for the MITS Gwalior 70th Year Logo Design Competition.">
+<meta property="og:title" content="MITS Gwalior at 70 · Jubilee Ribbon">
+<meta property="og:image" content="https://mits70-gwalior.onrender.com/art/MITS-70-Gwalior.png">
+<link rel="icon" href="/art/MITS-70.svg">
+<script>if(/^#[a-z-]+\/[a-z-]+$/.test(location.hash))location.replace('/campus/'+location.hash.split('/')[0]+'/jubilee');</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#28211e;background:white;font:15px/1.45 Arial,sans-serif;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;text-align:center}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 auto;width:min(92%,1260px);flex-wrap:wrap}
+header{padding:26px 0;border-bottom:1px solid #eae6dc}
+h1{font:600 24px/1.2 Georgia,serif;margin:0;letter-spacing:-.5px}
+header span{color:#83122c;text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:600}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 0 36px}
+.art{display:block;height:min(86vw,60svh,680px);aspect-ratio:1;max-width:100%}
+img{display:block;width:100%;height:100%}
+p{margin:0 auto 20px;font:italic 22px/1.2 Georgia,serif;color:#514335}
+nav{display:flex;align-items:center;gap:12px;justify-content:center}
+a{color:#85152e;text-decoration:none;display:inline-flex;gap:8px;align-items:center;font:600 14px Arial,sans-serif}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a{padding:13px 20px;border:1px solid #d7ccbb;border-radius:32px}
+nav a:first-child{background:#87142e;color:white;border-color:#87142e}
+nav a:hover{box-shadow:0 2px 0 1px #e2d3b7}
+footer{border-top:1px solid #eae6dc;color:#6d6056;padding:22px 0 26px;font-size:13px}
+footer a:hover{text-decoration:underline}
+@media(max-width:700px){header,footer{justify-content:center;flex-direction:column;gap:9px}header{padding:21px 0}header span{font-size:9px}h1{font-size:21px}p{font-size:20px}nav a{font-size:13px;padding:13px 15px}.art{height:min(97vw,63svh)}footer{padding:17px 0 29px;gap:14px;font-size:12px}}
+@media print{nav,footer,header,p{display:none}.art{width:88vw;height:auto}body{display:block}}
+</style></head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
-<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="enlarge" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
-<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .5l3-3a5 5 0 0 0-7-7l-2 2m3 5.5a5 5 0 0 0-7-.5l-3 3a5 5 0 0 0 7 7l2-2"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
-</defs></svg>
-<header><div class="wrap bar">
-<a href="#main/jubilee" class="brand"><img src="art/MITS-70.svg" alt=""><span>MITS Gwalior<small>70th Year Celebration</small></span></a>
-<nav><button id="logo">View logo <svg><use href="#arrow"/></svg></button>
-<button class="solid" id="save" disabled><svg><use href="#down"/></svg>Save preview</button></nav>
-</div></header>
-<main class="wrap">
-<div class="heading">
-<div><div class="overline"><i></i> Campus previews</div>
-<h1 id="place" aria-live="polite">Main Building</h1></div>
-<div class="pager">
-<span id="counter">01 / 20</span>
-<button id="prev" class="circle" aria-label="Previous location" title="Previous location"><svg class="reverse"><use href="#next"/></svg></button>
-<button id="nextPlace" class="circle" aria-label="Next location" title="Next location"><svg><use href="#next"/></svg></button>
-</div></div>
-<div class="layout">
-<section class="stage" aria-label="Campus visualisation">
-<div class="artwork" id="artwork">
-<canvas id="hero" width="1536" height="1024" role="img" aria-label="Proposed logo at the main building"></canvas>
-<div id="load" hidden>Loading preview…</div>
-<button id="expand" class="circle" aria-label="Enlarge preview" title="Enlarge preview"><svg><use href="#enlarge"/></svg></button>
-</div>
-<div id="position" hidden><span>Drag the logo to move it</span><label>Size <input type="range" min="135" max="495" value="385" id="size"></label></div>
-<div class="under">
-<button class="selectedLogo" id="switch"><img id="chosen" alt="" src="art/MITS-70.svg"><span><small id="tag">Featured design</small><b id="name">Jubilee Ribbon</b></span><svg><use href="#next"/></svg></button>
-<button class="ghost" id="playTour"><svg><use href="#play"/></svg><span>Slideshow</span></button>
-<button class="ghost" id="copy"><svg><use href="#link"/></svg><span>Copy link</span></button>
-</div>
-</section>
-<aside>
-<div class="tabs">
-<button id="sites" aria-pressed="true">Locations <span>20</span></button>
-<button id="marks" aria-pressed="false">Logo designs <span>11</span></button>
-</div>
-<div class="scroll" id="list">
-<div class="choices" id="siteList"></div>
-<div class="choices" id="markList" hidden></div></div>
-<button class="custom" id="custom"><svg><use href="#plus"/></svg> Try your own photo</button>
-<input id="pick" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
-</aside>
-</div>
-<footer><span>Student proposal <em>✦</em> AI campus visualisations</span>
-<button id="all"><svg><use href="#down"/></svg><span>Save all 20 locations</span></button></footer>
+<header><h1>MITS Gwalior</h1><span>70th Year Logo Design Competition</span></header>
+<main>
+<a class="art" href="/art/MITS-70-Gwalior.png" aria-label="Open the full-resolution Jubilee Ribbon logo"><img src="/art/MITS-70.svg" alt="MITS Gwalior 70th year logo with a burgundy seven, golden ribbon, institute crest, NAAC A++ and Deemed University, 1957–2027" width="1254" height="1254"></a>
+<p>Jubilee Ribbon</p>
+<nav aria-label="Artwork downloads">
+<a href="/art/MITS-70-Gwalior.png" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Download PNG</a>
+<a href="/art/MITS-70.svg" download>Vector SVG</a>
+</nav>
 </main>
-<dialog id="logoModal">
-<div class="dialogbar"><div class="overline">Design proposal</div>
-<button class="circle dismiss" aria-label="Close logo"><svg><use href="#close"/></svg></button></div>
-<img id="largeMark" src="art/MITS-70.svg" alt="The MITS Gwalior 70th year logo">
-<h2 id="markTitle">Jubilee Ribbon</h2>
-<p id="idea">The 7 opens like a book. Seven diamonds trace the decades around the institute crest, and a gold ribbon carries the name of MITS Gwalior towards a rising star.</p>
-<div class="buttons"><a id="png" class="solid" href="art/MITS-70-Gwalior.png" download><svg><use href="#down"/></svg>Download PNG</a>
-<a id="vector" class="ghost" href="art/MITS-70.svg" download>Vector SVG</a></div>
-<button id="final" hidden>View featured logo <svg><use href="#next"/></svg></button>
-</dialog>
-<dialog id="wide"><div class="dialogbar"><strong id="sceneTitle"></strong><button class="circle dismiss" aria-label="Close preview"><svg><use href="#close"/></svg></button></div>
-<canvas id="zoom" width="1536" height="1024" role="img" aria-label="Expanded preview"></canvas>
-<div class="buttons"><button class="circle" id="back2" aria-label="Previous location"><svg class="reverse"><use href="#next"/></svg></button><button id="save2" class="solid"><svg><use href="#down"/></svg>Save preview</button><button class="circle" id="forward2" aria-label="Next location"><svg><use href="#next"/></svg></button></div>
-</dialog>
-<div id="note" role="status" hidden></div>
-<noscript>Turn on JavaScript for the interactive gallery. <a href="art/MITS-70-Gwalior.png">View the logo</a></noscript>
-</body></html>
+<footer><span>Student proposal for Madhav Institute of Technology &amp; Science, Gwalior</span><a href="/campus/">View campus previews <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></footer>
+</body>
+</html>

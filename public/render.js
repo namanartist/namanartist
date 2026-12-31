@@ -1,17 +1,5 @@
 // The first and last ink rows separate the silhouette from its engraved base.
-const designs = [
-  ['jubilee','Jubilee Ribbon',79,1190,225,941,'DEEMED UNIVERSITY','1957 — 2027'],
-  ['facade','Heritage Hall',72,1196,225,968,'1957 — 2027'],
-  ['sunrise','First Light',132,1125,157,916,'MITS GWALIOR','1957 – 2027   ◆   NAAC A++'],
-  ['ribbon','Golden Arc',77,1192,225,941,'1957 — 2027'],
-  ['honours','Academic Honours',78,1192,165,872,'NAAC A++','1957 — 2027'],
-  ['lettering','The Insignia',62,1195,163,955,'1957 — 2027'],
-  ['book','Open Book',79,1191,166,862,'MITS GWALIOR','1957 — 2027'],
-  ['jali','The Lattice',101,1157,170,887,'MITS GWALIOR','1957 — 2027'],
-  ['petals','Seven Petals',102,1156,169,887,'MITS GWALIOR','1957 — 2027'],
-  ['orbit','Solar Orbit',102,1155,171,871,'MITS GWALIOR','1957 — 2027'],
-  ['seal','Anniversary Seal',78,1193,227,941,'DEEMED UNIVERSITY']
-];
+const design = ['jubilee','Jubilee Ribbon',79,1190,225,941,'DEEMED UNIVERSITY','1957 — 2027'];
 // Geometry in each 768 × 512 photographic plate. Center, width, top surface, fascia limits.
 const locations = [
  ['main','Main Building',386,434,423,429,479],
@@ -35,9 +23,9 @@ const locations = [
  ['lab','AI Laboratory',382,406,418,426,483],
  ['jubilee-gate','Jubilee Gate at Dusk',383,403,418,426,483]
 ];
-const artPath = d => d ? 'art/'+designs[d][0]+'.webp' : 'art/MITS-70.svg';
-const sitePath = k => 'campus/quad-'+(1+Math.floor(k/4))+'.webp';
-const images = new Map(), faces = new Map();
+const artPath = '/art/MITS-70.svg';
+const sitePath = k => '/campus/quad-'+(1+Math.floor(k/4))+'.webp';
+const images = new Map();
 function source(path) {
   if(!images.has(path)) {
     const i = new Image();
@@ -61,8 +49,8 @@ function ramp(c,x,y,w,h,stops) {
 }
 // Make a shallow metal extrusion of the selected mark. Exterior whites are
 // open space, enclosed whites are enamel inlays with the original crest.
-function metal(d,art) {
-  const [name,,l,r,t,b]=designs[d], w=r-l+9,h=b-t+9, n=w*h;
+function metal(art) {
+  const [name,,l,r,t,b]=design, w=r-l+9,h=b-t+9, n=w*h;
   const ctx=surface(w,h);
   ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
   ctx.drawImage(art,0,0,1254,1254,4-l,4-t,1254,1254);
@@ -80,7 +68,6 @@ function metal(d,art) {
     if(i%w)check(i-1); if(i%w<w-1)check(i+1);
     if(i>=w)check(i-w); if(i<n-w)check(i+w);
   }
-  const needBadge=[0,1,3,10].includes(d);
   // Gold brushed highlights follow the broad strokes. The fine crest details remain flat.
   for(let j=0;j<n;j++){
     const i=j*4,x=j%w,y=(j/w)|0,rr=p[i],gg=p[i+1],bb=p[i+2];
@@ -110,18 +97,14 @@ function metal(d,art) {
   side.fillRect(0,0,w,h);
   const out=surface(w+34,h+18);
   for(let j=18;j>0;j-=2)out.drawImage(side.canvas,4+j,9-j*.30);
-  const insert=[
-    [786,592,257,274],[785,605,267,285],null,[786,592,257,274],
-    [797,516,256,269],[782,561,314,346],[797,516,256,269],null,null,[790,520,236,251],[786,592,257,274]
-  ][d];
-  if(insert){
-    const [x,y,rx,ry]=insert;
+  {
+    const [x,y,rx,ry]=[786,592,257,274];
     out.save();out.translate(x-l+8,y-t+13);
     out.fillStyle=ramp(out,-rx,0,rx,ry,[[0,'#dcbe94'],[.15,'#faf0d8'],[.48,'#fff9e9'],[.95,'#e8d5b7']]);
     out.beginPath();out.ellipse(0,0,rx,ry,-.08,0,7);out.fill();out.restore();
   }
-  if(needBadge){
-    const [cx,cy,rad]=d===1?[237,474,118]:d===10?[239,468,121]:[243,456,100];
+  {
+    const [cx,cy,rad]=[243,456,100];
     out.save();out.translate(cx-l+8,cy-t+13);
     out.fillStyle='#422811';out.beginPath();out.arc(7,0,rad+5,0,7);out.fill();
     out.fillStyle=ramp(out,0,-rad,0,rad,[[0,'#ffefbb'],[.28,'#ab731e'],[.65,'#d7ac55'],[1,'#ffedaa']]);
@@ -131,15 +114,10 @@ function metal(d,art) {
   out.drawImage(ctx.canvas,4,9);
   return out.canvas;
 }
-async function model(d){
-  if(!faces.has(d)){
-    const im=await source(artPath(d));
-    if(!faces.has(d)){
-      if(faces.size>=3)faces.delete(faces.keys().next().value);
-      faces.set(d,metal(d,im));
-    }
-  }
-  return faces.get(d);
+let sculpture;
+async function model(){
+  if(!sculpture)sculpture=source(artPath).then(metal).catch(err=>{sculpture=null;throw err});
+  return sculpture;
 }
 function engraving(g,s,cx,w,a,b) {
   const height=b-a;
@@ -164,15 +142,15 @@ function engraving(g,s,cx,w,a,b) {
   rows.forEach((r,i)=>line(r,a+height*(rows.length===1?.54:i===0?.31:.755)));
 }
 let localImage=null, placement={x:384,y:437,w:385};
-async function renderScene(k,d,px=1536){
+async function renderScene(k,px=1536){
   const g=surface(px,Math.round(px*2/3));
   g.scale(px/768,px/768);g.imageSmoothingQuality='high';
-  if(!k&&!d) {
-    g.drawImage(await source('campus/lawn.webp'),0,0,768,512);
+  if(!k) {
+    g.drawImage(await source('/campus/lawn.webp'),0,0,768,512);
     return g.canvas;
   }
   const local=k===locations.length;
-  const [bg,face]=await Promise.all([local?localImage:source(sitePath(k)),model(d)]);
+  const [bg,face]=await Promise.all([local?localImage:source(sitePath(k)),model()]);
   let center,width,top,start,end;
   if(!local) {
     const sx=(k%2)*768,sy=(Math.floor(k/2)%2)*512;
@@ -203,6 +181,6 @@ async function renderScene(k,d,px=1536){
   if(k===19){g.shadowColor='#ffdda866';g.shadowBlur=26;}
   g.drawImage(face,center-fw/2,top-fh+fh*.014,fw,fh);
   g.restore();
-  engraving(g,designs[d],center,width,start,end);
+  engraving(g,design,center,width,start,end);
   return g.canvas;
 }
